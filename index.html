@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hotel Ashiana Regency menu</title>
+<meta name="claude:search" content="Food and beverages menu website for Hotel Ashiana Regency, Dalhousie. Guests browse and search dishes with prices, filter vegetarian items, build an order and send it on WhatsApp. Pine-green hill-station design, mobile friendly.">
+<link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Mukta:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* layout: ridge-line hero, sticky section tabs, ruled menu lists, order bar at the bottom */
+:root{--bg:#f3f5f0;--card:#fff;--ink:#17261f;--muted:#5c6b63;--pine:#163d30;--brass:#e0a526;--line:#d7ded6;--veg:#177a3a;--non:#9a3b22;--disp:'Rozha One',Georgia,serif;--body:'Mukta',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1713;--card:#14221c;--ink:#e9efe9;--muted:#9db0a5;--line:#294036;--veg:#4fc174;--non:#e58163;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1713;--card:#14221c;--ink:#e9efe9;--muted:#9db0a5;--line:#294036;--veg:#4fc174;--non:#e58163;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 var(--body);padding-bottom:96px}
+button,input{font:inherit}a{color:inherit}:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--pine);color:#fff;text-align:center;padding-top:34px}
+header p{margin:0}
+h1{font:400 clamp(2.3rem,11vw,4rem)/1.05 var(--disp);margin:6px 16px 8px;text-wrap:balance}
+.place{color:var(--brass);font-weight:500}
+.tag{opacity:.85;padding:0 16px}
+header svg{display:block;width:100%;height:74px;margin-top:12px}
+</style>
+<header>
+  <p class="place">Dalhousie, Himachal Pradesh</p>
+  <h1>Hotel Ashiana Regency</h1>
+  <p class="tag">Delicious food · Fresh ingredients · Homely taste</p>
+  <svg viewBox="0 0 400 74" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#2f6450" d="M0 50L60 22L105 44L175 8L250 46L310 20L400 48V74H0Z"/>
+    <path style="fill:var(--bg)" d="M0 66L22 52L30 60L40 40L50 60L62 55L90 68L140 56L150 62L160 44L170 62L182 52L215 70L270 58L300 64L312 42L324 63L336 50L350 65L400 56V74H0Z"/>
+  </svg>
+</header>
+
+<style>
+nav{position:sticky;top:0;z-index:3;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0}
+.tools{display:flex;gap:10px;align-items:center}
+#q{flex:1;min-width:0;padding:8px 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.vegt{display:flex;gap:6px;align-items:center;white-space:nowrap;font-weight:500}
+.vegt input{width:20px;height:20px;accent-color:var(--veg)}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin-top:8px;padding-bottom:2px}
+.tabs a{white-space:nowrap;text-decoration:none;padding:4px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-weight:500;font-size:.95rem}
+</style>
+<nav><div class="wrap">
+  <div class="tools">
+    <input id="q" type="search" placeholder="Search dishes" aria-label="Search dishes">
+    <label class="vegt"><input id="veg" type="checkbox">Veg only</label>
+  </div>
+  <div class="tabs" id="tabs"></div>
+</div></nav>
+
+<style>
+section{scroll-margin-top:120px;margin-top:30px}
+h2{font:400 1.7rem/1.2 var(--disp);margin:0 0 8px;padding-bottom:6px;border-bottom:3px solid var(--brass)}
+ul{list-style:none;margin:0;padding:0}
+li{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.mark{flex:none;width:15px;height:15px;border:2px solid var(--veg);display:grid;place-items:center}
+.mark::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--veg)}
+.mark.n{border-color:var(--non)}.mark.n::after{background:var(--non);border-radius:0;width:8px;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.name{flex:1;min-width:0}.price{font-weight:700;font-variant-numeric:tabular-nums}
+.qty{display:flex;align-items:center;justify-content:flex-end;width:104px;flex:none}
+.qty button{width:36px;height:36px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-weight:700}
+.qty button.add{width:104px;color:var(--veg)}
+.qty span{flex:1;text-align:center;font-weight:700}
+.empty{text-align:center;color:var(--muted);margin-top:30px}
+</style>
+<main class="wrap" id="menu"></main>
+
+<style>
+footer{text-align:center;margin-top:40px;color:var(--muted)}
+footer strong{display:block;font:400 1.3rem var(--disp);color:var(--ink)}
+.wa{display:inline-block;background:#12703c;color:#fff;text-decoration:none;font-weight:700;padding:10px 18px;border-radius:8px;border:0;cursor:pointer}
+</style>
+<footer class="wrap">
+  <strong>Hotel Ashiana Regency</strong>
+  Dalhousie, Himachal Pradesh<br>
+  Call: <a href="tel:+918054072828">+91 80540 72828</a>
+  <p><a class="wa" href="https://wa.me/918054072828" target="_blank" rel="noopener">Order on WhatsApp</a></p>
+</footer>
+
+<style>
+#bar{position:fixed;left:0;right:0;bottom:0;z-index:4;background:var(--pine);color:#fff;padding:12px 0}
+#bar .wrap{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#bar button{background:var(--brass);color:#17261f;border:0;border-radius:8px;padding:9px 18px;font-weight:700;cursor:pointer}
+dialog{width:min(560px,calc(100% - 24px));max-height:85vh;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:18px}
+dialog::backdrop{background:#0009}
+dialog label{display:block;font-weight:500;margin:14px 0 4px}
+#room{width:100%;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.total{display:flex;justify-content:space-between;font-size:1.2rem;font-weight:700;margin:12px 0}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.acts button:not(.wa){background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 14px;cursor:pointer}
+</style>
+<div id="bar" hidden><div class="wrap"><strong id="sum"></strong><button id="view">View order</button></div></div>
+<dialog id="dlg" aria-label="Your order">
+  <h2>Your order</h2>
+  <ul id="lines"></ul>
+  <label for="room">Room or table number</label>
+  <input id="room" autocomplete="off">
+  <div class="total"><span>Menu total</span><span id="total"></span></div>
+  <div class="acts">
+    <a class="wa" id="send" target="_blank" rel="noopener">Send on WhatsApp</a>
+    <button id="copy">Copy order</button>
+    <button id="clear">Clear</button>
+    <button id="close">Back to menu</button>
+  </div>
+</dialog>
+
+<script>
+// Edit prices here. n: = egg or chicken dish.
+const MENU=[
+["bev","Tea, coffee & beverages","Tea 35|Black Tea 35|Hot Coffee 95|Cold Coffee 130|Hot Milk 70|Lassi (Sweet/Salted) 90|Fresh Lime Soda 80|Mineral Water 25|Soft Drinks 45"],
+["bf","Breakfast & quick bites","Butter Toast 100|Jam Toast 100|n:Plain Omelette 100|n:Bread Omelette 120|n:Cheese Omelette 135|n:Boiled Eggs (2) 70|Veg Sandwich 120|Cheese Sandwich 145|Maggi 50|Cheese Maggi 80|French Fries 190"],
+["bread","Breads & parathas","Plain Roti 20|Butter Roti 25|Plain Paratha 60|Aloo Paratha 80|Paneer Paratha 100|Gobhi Paratha 90|Mix Paratha 85|Onion Paratha 90|n:Egg Paratha 110|Curd 80|Butter 20"],
+["main","Main course","Dal Fry 200|Dal Makhani 240|Rajma 230|Mix Veg 250|Jeera Aloo 200|Shahi Paneer 340|Chilli Paneer 340|Kadai Paneer 320|Paneer Butter Masala 390|Paneer Bhurji 310|Palak Paneer 330|n:Egg Curry 240"],
+["chk","Chicken","n:Butter Chicken 690|n:Raadha Chicken 670|n:Lemon Chicken 670|n:Chilli Chicken 690|n:Kadai Chicken 660"],
+["rice","Rice & combos","Plain Rice 170|Jeera Rice 190|Veg Pulao 195|Veg Fried Rice 240|Dal Rice Combo 260|Rajma Rice Combo 260|Chole Rice Combo 260"],
+["salad","Salads & extras","Green Salad 90|Onion Salad 60|Plain Papad 35|Extra Butter 20|Mix Raita 130|Boondi Raita 110|Plain Peanut 75|Masala Peanut 100"]
+].map(([id,title,list])=>({id,title,items:list.split("|").map(s=>{const non=s.startsWith("n:");if(non)s=s.slice(2);const i=s.lastIndexOf(" ");return{name:s.slice(0,i),price:+s.slice(i+1),non}})}));
+const ALL=Object.fromEntries(MENU.flatMap(s=>s.items).map(i=>[i.name,i]));
+const $=id=>document.getElementById(id), rs=n=>"₹"+n.toLocaleString("en-IN");
+let state={cart:{},room:"",veg:false};
+
+const qtyHTML=n=>{const q=state.cart[n]|0;return q?`<button data-n="${n}" data-d="-1" aria-label="Remove one ${n}">−</button><span>${q}</span><button data-n="${n}" data-d="1" aria-label="Add one ${n}">+</button>`:`<button class="add" data-n="${n}" data-d="1" aria-label="Add ${n}">Add</button>`};
+const row=i=>`<li><span class="mark${i.non?" n":""}" role="img" aria-label="${i.non?"Non-veg":"Veg"}"></span><span class="name">${i.name}</span><span class="price">${rs(i.price)}</span><span class="qty">${qtyHTML(i.name)}</span></li>`;
+
+function draw(){
+  const q=$("q").value.trim().toLowerCase();
+  const shown=MENU.map(s=>({...s,items:s.items.filter(i=>(!state.veg||!i.non)&&(i.name+" "+s.title).toLowerCase().includes(q))})).filter(s=>s.items.length);
+  $("tabs").innerHTML=shown.map(s=>`<a href="#${s.id}">${s.title}</a>`).join("");
+  $("menu").innerHTML=shown.map(s=>`<section id="${s.id}"><h2>${s.title}</h2><ul>${s.items.map(row).join("")}</ul></section>`).join("")||'<p class="empty">No dish matches. Try another word or turn off "Veg only".</p>';
+}
+function order(){
+  const picks=Object.entries(state.cart).filter(([n])=>ALL[n]);
+  const count=picks.reduce((a,[,q])=>a+q,0), total=picks.reduce((a,[n,q])=>a+q*ALL[n].price,0);
+  $("bar").hidden=!count;
+  $("sum").textContent=`${count} item${count>1?"s":""} · ${rs(total)}`;
+  $("total").textContent=rs(total);
+  $("lines").innerHTML=picks.map(([n])=>row(ALL[n])).join("");
+  if(!count&&$("dlg").open)$("dlg").close();
+  const msg=["New order - Hotel Ashiana Regency",state.room&&"Room/Table: "+state.room,...picks.map(([n,q])=>`${q} x ${n} - ${rs(q*ALL[n].price)}`),"Total: "+rs(total)].filter(Boolean).join("\n");
+  $("send").href="https://wa.me/918054072828?text="+encodeURIComponent(msg);
+  $("send").dataset.msg=msg;
+}
+function save(){try{localStorage.setItem("ashiana",JSON.stringify(state))}catch(e){}}
+function update(){draw();order();save()}
+
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button[data-n]");if(!b)return;
+  const n=b.dataset.n, q=(state.cart[n]|0)+ +b.dataset.d;
+  if(q>0)state.cart[n]=q;else delete state.cart[n];
+  const box=b.closest("#lines")?"#lines":"#menu";
+  update();
+  const next=[...document.querySelectorAll(box+" button[data-n]")].find(x=>x.dataset.n===n&&(q<1||x.dataset.d===b.dataset.d));
+  next&&next.focus({preventScroll:true});
+});
+$("q").addEventListener("input",draw);
+$("veg").addEventListener("change",e=>{state.veg=e.target.checked;update()});
+$("room").addEventListener("input",e=>{state.room=e.target.value;order();save()});
+$("view").onclick=()=>$("dlg").showModal();
+$("close").onclick=()=>$("dlg").close();
+$("clear").onclick=()=>{state.cart={};update()};
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("send").dataset.msg);$("copy").textContent="Copied"}catch(e){$("copy").textContent="Copy not available"}setTimeout(()=>$("copy").textContent="Copy order",2000)};
+
+function start(data){
+  let s=data&&data.cart?data:null;
+  if(!s)try{s=JSON.parse(localStorage.getItem("ashiana"))}catch(e){}
+  if(s&&s.cart)state={...state,...s};
+  $("veg").checked=state.veg;$("room").value=state.room;
+  draw();order();
+}
+window.claude?.hot?.snapshot(()=>state);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+</script>
+</body>
+</html>
